@@ -57,7 +57,23 @@ figure,dl,dd{margin:0}
 .theme:hover{color:var(--ink);background:var(--cur)}
 .theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .theme .moon{display:none;fill:currentColor;stroke:none}
-.no-js .theme{display:none}
+.no-js .theme,.no-js .pjbtn,.no-js .zoom,.no-js .copy{display:none}
+/* Projects dropdown (round 4): the chevron opens a list of the projects; on a mouse, hovering opens it too */
+.pj{position:relative;display:inline-flex;align-items:center}
+.pj>a{padding-right:6px}
+.pjbtn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:44px;margin:0 4px 0 -2px;padding:0;border:0;border-radius:999px;background:none;color:var(--navink);cursor:pointer}
+.pjbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.pjbtn:hover{color:var(--ink)}
+.pj.open .pjbtn svg{transform:rotate(180deg)}
+.pjmenu{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:none;flex-direction:column;min-width:210px;margin-top:10px;padding:6px;border-radius:18px;
+  background:var(--glassflat);border:1px solid var(--line);box-shadow:0 24px 48px -16px var(--shade)}
+.pjmenu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}   /* a bridge, so moving down to the list keeps it open */
+.pj.open .pjmenu{display:flex}
+@media (hover:hover) and (pointer:fine){.pj:not(.shut):hover .pjmenu{display:flex}}
+.pill .pjmenu a{min-height:40px;padding:0 14px;border-radius:12px;font-weight:500}
+.pill .pjmenu a:hover{background:var(--cur)}
+.pill .pjmenu a[aria-current]{background:var(--cur);font-weight:600}
+.pill .pjmenu .pjall{color:var(--ink);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;margin-bottom:4px}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) .theme .sun{display:none}:root:not([data-theme=dark]) .theme .moon{display:block}}
 :root[data-theme=light] .theme .sun{display:none}
 :root[data-theme=light] .theme .moon{display:block}
@@ -159,9 +175,12 @@ h3{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;margin
   .pside .pn.prev{left:calc((100vw - 1124px) / 4 - 32px)}
   .pside .pn.next{right:calc((100vw - 1124px) / 4 - 32px)}
   .pside .pn.none{display:none}
-  .pside .ar{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:26px;transition:background .3s var(--ease),border-color .3s var(--ease)}
-  .pside .pn:hover .ar{background:var(--cur);border-color:var(--line2)}
-  .pside .pt{display:block;font-size:12px;line-height:1.25;color:var(--muted)}
+  /* plain chevrons, no circle: they must not look like the gallery's round buttons (Lado 22 Dec, round 4) */
+  .pside .ar{display:block;font-size:54px;font-weight:200;line-height:.8;color:var(--muted);transition:transform .3s var(--ease),color .3s var(--ease)}
+  .pside .pn:hover .ar{color:var(--ink)}
+  .pside .pn.prev:hover .ar{transform:translateX(-4px)}
+  .pside .pn.next:hover .ar{transform:translateX(4px)}
+  .pside .pt{display:block;font-size:13px;line-height:1.25;color:var(--muted)}
   .pside .pt small{display:none}
   .pside .pt b{font-weight:500}
   .pside .pn:hover .pt{color:var(--ink)}
@@ -180,6 +199,30 @@ h3{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;margin
 .gside{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--round);color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px -6px var(--shade);transition:transform .3s var(--ease)}
 .gside:hover{transform:translateY(-50%) scale(1.07)}
 .gside.gprev{left:10px}
+/* a screen opens large on a click or tap (round 4) */
+.shotwrap .main{cursor:zoom-in}
+.zoom{position:absolute;z-index:3;left:10px;bottom:10px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--panel);box-shadow:0 6px 18px -6px var(--shade);color:var(--ink);cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lb{position:fixed;z-index:50;inset:0;display:flex;flex-direction:column;background:#08080A;color:#F5F5F7}
+.lb[hidden]{display:none}
+.lbopen,.lbopen body{overflow:hidden}
+/* the bars are solid and sit outside the picture, so nothing ever covers it */
+.lbbar,.lbfoot{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:12px;background:#000}
+.lbbar{padding:10px 12px 10px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.lbfoot{padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.12)}
+.lbcount{font-size:14px;color:#C7C7CC;font-variant-numeric:tabular-nums;min-width:44px}
+.lbtd{background:rgba(16,16,19,.86);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:600;line-height:1;padding:7px 11px;border-radius:999px}
+.lbhint{font-size:13px;color:#C7C7CC}
+.lbclose{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#1E1E22;color:#F5F5F7;font:inherit;font-size:26px;line-height:1;cursor:pointer}
+.lbpan{flex:1 1 auto;min-height:0;overflow:auto;display:flex;padding:16px;overscroll-behavior:contain}
+.lbimg{display:block;margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;border-radius:8px;-webkit-user-drag:none;user-select:none}
+.lb.full .lbpan{padding:0;cursor:grab}
+.lb.full.drag .lbpan{cursor:grabbing}
+.lb.full .lbimg{max-width:none;max-height:none;cursor:inherit;border-radius:0}
+.lbstep{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:#1E1E22;color:#F5F5F7;font:inherit;font-size:26px;line-height:1;cursor:pointer}
+.lbstep:hover,.lbclose:hover{background:#2E2E33}
+.lb.one .lbstep,.lb.one .lbcount{visibility:hidden}
+.lbcap{flex:1 1 auto;margin:0;font-size:14px;line-height:1.4;color:#E5E5EA;text-align:center;text-wrap:pretty}
 .gside.gnext{right:10px}
 .media .svgwrap{flex:1 1 auto;display:flex;align-items:center;padding:28px;min-width:0;background:radial-gradient(120% 90% at 20% 0%,var(--glow) 0%,var(--panel) 70%)}
 .grow{display:flex;align-items:center;gap:12px;padding:12px 14px 0}
@@ -274,6 +317,9 @@ figcaption{padding:12px 18px 16px}
 .sites a:hover .url{text-decoration:underline}
 .contact .big{margin-bottom:24px}
 .contact .cta{margin:0}
+.copy{font:inherit;font-size:15px;font-weight:500;color:var(--accent);background:none;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.case h1:focus{outline:none}
 
 @media (max-width:900px){
   main{padding:0 18px 72px}
@@ -302,6 +348,11 @@ figcaption{padding:12px 18px 16px}
   .shotwrap .pan{overflow-x:auto;overflow-y:hidden}
   .shotwrap .main{width:auto;min-width:100%;max-width:none;object-position:center}
   .gside{display:none}
+  .lbpan{padding:8px 0}
+  .lbhint{display:none}
+  .lbcap{font-size:13px}
+  .pj>a{padding-right:2px}
+  .pjbtn{width:22px;margin:0 2px 0 0}
   .gnav button{display:block}
   /* phone: All projects on its own row, then the neighbours, each still saying Previous or Next */
   .pnav.top{margin-bottom:12px}
